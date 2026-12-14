@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ОРЛС | ФСИН</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131926;
+      --surface-hover: #1a2234;
+      --border: #253047;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #d4af37;
+      --accent-soft: rgba(212, 175, 55, 0.14);
+      --blue: #3b82f6;
+      --red: #ef4444;
+      --yellow: #eab308;
+      --green: #22c55e;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header & Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 15, 25, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    nav a:hover {
+      color: #fff;
+      background: var(--surface);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #131b2e 0%, #0e1320 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 28px;
+      margin-bottom: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 720px;
+      margin-bottom: 24px;
+    }
+
+    /* Search */
+    .search-box {
+      position: relative;
+      max-width: 560px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 13px 16px 13px 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #090d16;
+      color: #fff;
+      font-size: 0.98rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* Sections */
+    section {
+      margin-top: 48px;
+      scroll-margin-top: 80px;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 24px;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    .sub-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 28px 0 14px;
+    }
+
+    /* Tasks Grid */
+    .tasks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .task-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .task-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .task-num {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    /* Cards & Lists */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      color: #fff;
+      font-size: 1.12rem;
+      margin-bottom: 12px;
+    }
+
+    ol.styled-list, ul.styled-list {
+      padding-left: 22px;
+    }
+
+    ol.styled-list li, ul.styled-list li {
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    ol.styled-list li::marker {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .zone-red { color: var(--red); font-weight: 700; }
+    .zone-yellow { color: var(--yellow); font-weight: 700; }
+    .zone-green { color: var(--green); font-weight: 700; }
+
+    .alert-box {
+      background: rgba(239, 68, 68, 0.1);
+      border-left: 4px solid var(--red);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 12px 0;
+    }
+
+    .info-box {
+      background: rgba(59, 130, 246, 0.1);
+      border-left: 4px solid var(--blue);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin: 12px 0;
+    }
+
+    /* Accordions for Lectures */
+    details.lecture-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    details.lecture-item[open] {
+      border-color: var(--accent);
+    }
+
+    details.lecture-item summary {
+      list-style: none;
+      padding: 16px 20px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.03rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      transition: background 0.2s;
+    }
+
+    details.lecture-item summary:hover {
+      background: var(--surface-hover);
+    }
+
+    details.lecture-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .summary-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chevron {
+      color: var(--accent);
+      transition: transform 0.2s;
+      font-size: 0.9rem;
+    }
+
+    details.lecture-item[open] .chevron {
+      transform: rotate(90deg);
+    }
+
+    .lecture-body {
+      padding: 18px 20px 22px;
+      border-top: 1px solid var(--border);
+      background: #0e1320;
+    }
+
+    .lecture-text {
+      white-space: pre-line;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    .copy-btn {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent);
+      color: #0b0f19;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Jurisprudence Grid */
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .term-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .term-card h4 {
+      color: var(--accent);
+      font-size: 1.04rem;
+      margin-bottom: 6px;
+    }
+
+    .term-card p {
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      background: #080b12;
+    }
+
+    footer strong {
+      color: var(--accent);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 1.65rem; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand">ОРЛС <span>· ФСИН</span></a>
+      <nav>
+        <a href="#top">Главная</a>
+        <a href="#exam">Вопросы на БЭ</a>
+        <a href="#lectures">Лекции и тренировки</a>
+        <a href="#law">Юриспруденция</a>
+        <a href="#psych">Психологический тест</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+        <!-- Шапка с поиском -->
+    <div class="hero">
+      <div class="badge">ФКУ «ИК №3»</div>
+      <h1>ОРЛС ФСИН</h1>
+      <p>Единая методичка отдела по работе с личным составом: базовый экзамен, законодательство, лекции, тренировки, терминология и проведение психологического тестирования.</p>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Поиск по вопросам, статьям, лекциям и терминам..." />
+      </div>
+    </div>
+
+    <!-- Раздел 1: Задачи -->
+    <section id="tasks">
+      <h2 class="section-title">Основные задачи ОРЛС</h2>
+      <div class="tasks-grid">
+        <div class="task-card searchable">
+          <div class="task-num">01</div>
+          <p>Осуществление надзорной деятельности за осуждёнными, находящимися на территории ФКУ «ИК №3».</p>
+        </div>
+        <div class="task-card searchable">
+          <div class="task-num">02</div>
+          <p>Пресечение нарушений со стороны осуждённых, находящихся на территории ФКУ «ИК №3».</p>
+        </div>
+        <div class="task-card searchable">
+          <div class="task-num">03</div>
+          <p>Обучение состава ФСИН.</p>
+        </div>
+        <div class="task-card searchable">
+          <div class="task-num">04</div>
+          <p>Проведение курса базового экзамена учебному взводу.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Раздел 2: Вопросы на БЭ -->
+<!-- Раздел 2: Вопросы на БЭ -->
+<section id="exam">
+  <h2 class="section-title">Вопросы на БЭ</h2>
+
+  <details class="lecture-item searchable">
+    <summary>
+      <span class="summary-left">
+        <span class="chevron">▶</span>
+        Показать материалы практического экзамена (БЭ)
+      </span>
+    </summary>
+
+    <div class="lecture-body">
+      <div class="card searchable">
+        <h3>Основные 20 вопросов на БЭ</h3>
+        <ol class="styled-list">
+          <li>Какова основная задача уголовно-исполнительной системы?</li>
+          <li>Каким законом регулируется деятельность уголовно-исполнительной системы?</li>
+          <li>Какие основные обязанности возлагаются на сотрудника УФСИН?</li>
+          <li>Обязан ли сотрудник УФСИН соблюдать Конституцию и федеральные законы?</li>
+          <li>В каких случаях сотрудник вправе применять физическую силу?</li>
+          <li>При каких условиях допускается применение специальных средств?</li>
+          <li>Как должен вести себя сотрудник УФСИН при общении с осуждёнными?</li>
+          <li>Какие действия должен предпринять сотрудник, если обнаружил нарушение со стороны коллеги?</li>
+          <li>Как должен действовать сотрудник при возникновении драки между осуждёнными?</li>
+          <li>Осуждённый отказывается выполнять законное требование сотрудника. Каковы дальнейшие действия сотрудника?</li>
+          <li>Осуждённый оскорбляет сотрудника и провоцирует конфликт. Как сотрудник должен реагировать?</li>
+          <li>Каким законом регулируется привлечение к ответственности осуждённых?</li>
+          <li>Разрешено ли сотруднику доставать оружие или спецсредства, пользоваться телефоном или рацией во время построения?</li>
+          <li>Что такое презумпция невиновности?</li>
+          <li>С какого звания разрешено использовать рацию департамента?</li>
+          <li>Если сотрудник выдал розыск осуждённому, будет ли как-либо наказан этот сотрудник?</li>
+          <li>Как должен представляться сотрудник УИС?</li>
+          <li>На основании какого закона, статьи и части сотрудник УИС может производить задержание?</li>
+          <li>Какие действия должен предпринять сотрудник, увидев гражданское лицо на территории красной зоны исправительной колонии?</li>
+          <li>Разрешено ли находиться на территории жёлтой зоны лицам, недавно освободившимся из места лишения свободы?</li>
+        </ol>
+      </div>
+    <!-- Верхний левый блок -->
+      <div class="grid-2">
+        <div class="card searchable">
+          <h3 style="text-align: center;">Внутренний устав</h3>
+          <ul class="styled-list">
+            <li>2.11 - Сотрудник обязан представиться и по требованию задержанного предъявить удостоверение.</li>
+            <li>3.1 - Запрещено нарушать законодательство.</li>
+            <li>3.7 - Запрещено проявлять неадекватное/неподобающее поведение.</li>
+            <li>4.1 - Запрещено использовать рацию не по назначению.</li>
+            <li>4.4 - Запрещено игнорировать рацию.</li>
+            <li>5.3 - Запрещено перекрашивать служебный ТС.</li>
+            <li>8.5 - Запрещено разговаривать в строю.</li>
+            <li>6.5 - Запрещено заниматься личными делами в рабочее время.</li>
+          </ul>
+        </div>
+    <!-- Верхний правый блок -->
+        <div class="card searchable">
+          <h3 style="text-align: center;">Уголовный кодекс</h3>
+          <ul class="styled-list">
+            <li><b> Разница между 1 и 2 ст:</b> 1 - умышленное причинение тяжкого вреда здоровью (включая убийство / нокаут), 2 - покушение на убийство (посягательство на жизнь, не доведённое до конца).</li>
+            <li><b> Разница между 8 и 10 ст:</b> 8 - кража (тайное хищение без насилия), 10 - разбой (нападение с насилием или угрозой для жизни/здоровья).</li>
+            <li><b> Разница между 6 и 12 ст:</b> 6 - похищение человека, 12 - захват заложника (с выдвижением требований ради освобождения).</li>
+            <li> Какая статья предусматривается за незаконное проникновение на охраняемый объект? - <b>ст. 18</b>
+          </ul>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top: 16px;">
+  <!-- Нижний левый блок -->
+  <div class="card searchable">
+    <h3 style="text-align: center;">ФЗ об УИС</h3>
+    <ul class="styled-list">
+      <li>Обязанности сотрудника ФСИН - ст. 4.</li>
+      <li>Личный досмотр и обыск осуждённых - Гл. 2, ст. 6, ч. 1, п. 4.</li>
+      <li>Применение всех стадий силы - Гл. 3, ст. 7, ч. 1.</li>
+      <li>Задержание всех - Гл. 4, ст. 12, ч. 2.</li>
+      <li>Задержание осуждённых - Гл. 2, ст. 6, ч. 1, п. 3.</li>
+    </ul>
+  </div>
+  <!-- Нижний правый блок -->
+  <div class="card searchable">
+    <h3 style="text-align: center;">ФЗ о служ. и охр. территориях</h3>
+    <ul class="styled-list">
+      <li>Территория ФСИН - ст. 11.</li>
+      <li>Территории: <span class="zone-red">красная</span>, <span class="zone-yellow">жёлтая</span>, <span class="zone-green">зелёная</span>. Какие ограничения на каждой</li>
+      <li>Основание для покидания <span class="zone-yellow">жёлтой </span>зоны - ст. 13, ч. 1, п. 2.</li>
+      <li>Основание для задержания на <span class="zone-red">красной </span>зоне - ст. 13, ч. 3, п. 2.</li>
+    </ul>
+  </div>
+</div>
+    </div>
+  </details>
+    <!-- Второй раскрывающийся список: Практический экзамен (ПЭ) -->
+  <details class="lecture-item searchable" style="margin-top: 12px;">
+    <summary>
+      <span class="summary-left">
+        <span class="chevron">▶</span>
+        Показать материалы практического экзамена (ПЭ)
+      </span>
+    </summary>
+
+    <div class="lecture-body">
+      <div class="grid-2">
+        <div class="card searchable">
+          <h3>Порядок проведения и основные правила ПЭ</h3>
+          <ul class="styled-list">
+            <li><b>Представление:</b> заключённым представляться не обязательно; обязательно только при задержании гражданских лиц и вне территории ИК (ВУ 2.11).</li>
+            <li><b>Миранда и протокол:</b> не зачитываются и не составляются.</li>
+            <li><b>Формулировка обвинения:</b> сотрудники не обвиняют и не возбуждают дело, а вменяют статьи (например, ст. 5, 11, 15 КоТП).</li>
+            <li><b>Личный досмотр осуждённых:</b> проводится на основании Гл. 2, ст. 6, ч. 1, п. 4 ФЗ об УИС.</li>
+          </ul>
+        </div>
+
+        <div class="card searchable">
+          <h3>Алгоритм действий при задержании заключённого:</h3>
+          <ol class="styled-list">
+            <li>Пресечь правонарушение и применить спецсредства/силу согласно стадиям (Гл. 3, ст. 7, ч. 1 ФЗ об УИС).</li>
+            <li>Надеть наручники, разъяснить причину задержания и вменяемую статью.</li>
+            <li>Представиться и показать удостоверение по просьбе задержанного.</li>
+            <li>Провести личный досмотр (изъять запрещённые предметы при наличии).</li>
+            <li>Увеличить срок или конвоировать задержанного в карцер (если нарушение предусматривает такую меру наказания).</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </details>
+
+</section>
+
+
+    <!-- Раздел 3: Лекции и тренировки -->
+    <section id="lectures">
+      <h2 class="section-title">Лекции и тренировки</h2>
+      <div class="controls-bar">
+        <button class="btn-secondary" onclick="toggleAll(true)">Развернуть все</button>
+        <button class="btn-secondary" onclick="toggleAll(false)">Свернуть все</button>
+      </div>
+
+      <!-- СЮДА ВСТАВЛЯЮТСЯ СПОЙЛЕРЫ ИЗ ШАГА 1 -->
+
+    </section>
+
+    <!-- Раздел 4: Юриспруденция -->
+    <section id="law">
+      <h2 class="section-title">Юриспруденция</h2>
+      <div class="terms-grid">
+        <!-- Сюда вставляются карточки <div class="term-card searchable"><h4>Термин</h4><p>Описание</p></div> -->
+      </div>
+    </section>
+
+    <!-- Раздел 5: Психологический тест -->
+    <section id="psych">
+      <h2 class="section-title">Психологический тест</h2>
+      <div class="card searchable">
+        <!-- Сюда вставляется текст псих-теста -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Автор сайта: <strong>Konstantin_Stark</strong> · ОРЛС ФСИН
+  </footer>
+
+  <script>
+    // Кнопка копирования текста внутри спойлера
+    function copyText(btn) {
+      const text = btn.nextElementSibling.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.innerText;
+        btn.innerText = '✅ Скопировано!';
+        setTimeout(() => btn.innerText = old, 1800);
+      });
+    }
+
+    // Развернуть / свернуть все спойлеры
+    function toggleAll(openState) {
+      document.querySelectorAll('details.lecture-item').forEach(el => {
+        el.open = openState;
+      });
+    }
+
+    // Живой поиск по странице
+    document.getElementById('searchInput').addEventListener('input', function () {
+      const query = this.value.toLowerCase().trim();
+      document.querySelectorAll('.searchable').forEach(item => {
+        const match = item.innerText.toLowerCase().includes(query);
+        item.classList.toggle('hidden', !match);
+        if (item.tagName === 'DETAILS' && query.length > 1 && match) {
+          item.open = true;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
